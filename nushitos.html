@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuşitos Baku — Köz üstündə burger, səhərə qədər açıq</title>
+<meta name="description" id="metaDesc" content="Kömür izqarada bişmiş dana burgerlər, xırtıldayan pendir qızartması və Nuşitos üsulu sendviçlər — Bakının mərkəzində, gecə 06:00-dək.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --smoke:#17120F;
+    --char:#201813;
+    --card:#2A2019;
+    --card-2:#32251C;
+    --ember:#FF5A1E;
+    --flame:#FF8A3D;
+    --gold:#F7B538;
+    --cream:#F6ECDD;
+    --cream-dim:rgba(246,236,221,.66);
+    --cream-faint:rgba(246,236,221,.42);
+    --line:rgba(246,236,221,.12);
+    --open:#9BD06A;
+    --deep:#100C09;
+    --display:'Unbounded','Segoe UI',system-ui,sans-serif;
+    --body:'Manrope','Segoe UI',system-ui,-apple-system,sans-serif;
+    --maxw:1180px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--body);
+    background:var(--smoke);
+    color:var(--cream);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  ::selection{background:var(--ember);color:var(--deep)}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:.55em;
+    font-family:var(--body);font-weight:700;font-size:1rem;
+    padding:.95em 1.5em;border-radius:999px;border:none;cursor:pointer;
+    line-height:1;letter-spacing:.01em;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+    white-space:nowrap;
+  }
+  .btn svg{width:1.1em;height:1.1em;flex:none}
+  .btn-primary{background:var(--ember);color:#1a0c05;box-shadow:0 8px 30px -8px rgba(255,90,30,.7)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 38px -8px rgba(255,90,30,.85);background:var(--flame)}
+  .btn-ghost{background:transparent;color:var(--cream);border:1.5px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--cream);transform:translateY(-2px)}
+  .btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+  /* ---------- header ---------- */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(23,18,15,.82);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:20px;height:72px}
+  .brand{display:flex;flex-direction:column;line-height:1;margin-right:auto}
+  .brand .name{font-family:var(--display);font-weight:800;font-size:1.32rem;letter-spacing:.02em}
+  .brand .name b{color:var(--ember)}
+  .brand .sub{font-size:.62rem;letter-spacing:.42em;text-transform:uppercase;color:var(--cream-dim);margin-top:5px;padding-left:2px}
+  .navlinks{display:flex;gap:28px;font-weight:600;font-size:.95rem}
+  .navlinks a{color:var(--cream-dim);transition:color .15s}
+  .navlinks a:hover{color:var(--cream)}
+
+  .langsw{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:rgba(0,0,0,.2)}
+  .langsw button{
+    background:none;border:none;color:var(--cream-dim);cursor:pointer;
+    font-family:var(--body);font-weight:700;font-size:.78rem;letter-spacing:.05em;
+    padding:.5em .72em;transition:.15s;
+  }
+  .langsw button:hover{color:var(--cream)}
+  .langsw button.on{background:var(--ember);color:#1a0c05}
+  .langsw button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+
+  .nav .btn-primary{padding:.7em 1.15em;font-size:.92rem}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;padding:clamp(56px,9vw,104px) 0 clamp(60px,8vw,96px)}
+  .hero-glow{
+    position:absolute;right:-12%;top:-18%;width:min(880px,90vw);aspect-ratio:1;
+    background:radial-gradient(circle at center,rgba(255,90,30,.55),rgba(247,181,56,.22) 38%,transparent 66%);
+    filter:blur(8px);z-index:0;pointer-events:none;
+    animation:flicker 6s ease-in-out infinite;
+  }
+  @keyframes flicker{0%,100%{opacity:.85;transform:scale(1)}45%{opacity:1;transform:scale(1.04)}70%{opacity:.78;transform:scale(.99)}}
+  .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.6em;font-weight:700;font-size:.78rem;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:22px;
+  }
+  .eyebrow::before{content:"";width:30px;height:2px;background:var(--gold);display:inline-block}
+  h1.hero-title{
+    font-family:var(--display);font-weight:800;line-height:.98;
+    font-size:clamp(2.6rem,6.6vw,5rem);letter-spacing:-.01em;
+  }
+  h1.hero-title .alt{color:var(--ember);display:block}
+  .hero-sub{margin:26px 0 0;max-width:33ch;color:var(--cream-dim);font-size:clamp(1rem,1.5vw,1.16rem)}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .hero-meta{display:flex;align-items:center;gap:22px;margin-top:30px;flex-wrap:wrap}
+  .stars{display:flex;align-items:center;gap:.5em;font-weight:800;font-family:var(--display)}
+  .stars .num{font-size:1.5rem}
+  .stars svg{width:1.05em;height:1.05em;color:var(--gold)}
+  .stars .lbl{font-family:var(--body);font-weight:600;font-size:.82rem;color:var(--cream-dim);letter-spacing:.01em}
+  .price-pill{font-weight:700;font-size:.9rem;padding:.5em 1em;border:1px solid var(--line);border-radius:999px;color:var(--cream)}
+
+  /* status pill */
+  .status{display:inline-flex;align-items:center;gap:.6em;font-weight:700;font-size:.85rem;
+    padding:.5em 1em;border-radius:999px;background:rgba(155,208,106,.12);
+    border:1px solid rgba(155,208,106,.4);color:var(--open);margin-bottom:24px}
+  .status .dot{width:9px;height:9px;border-radius:50%;background:var(--open);box-shadow:0 0 0 0 rgba(155,208,106,.6);animation:pulse 2.4s infinite}
+  .status.closed{background:rgba(246,236,221,.07);border-color:var(--line);color:var(--cream-dim)}
+  .status.closed .dot{background:var(--cream-faint);animation:none;box-shadow:none}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(155,208,106,.5)}70%{box-shadow:0 0 0 9px rgba(155,208,106,0)}100%{box-shadow:0 0 0 0 rgba(155,208,106,0)}}
+
+  /* emblem */
+  .emblem{position:relative;display:flex;justify-content:center}
+  .emblem svg{width:min(100%,420px);height:auto;filter:drop-shadow(0 24px 60px rgba(255,90,30,.35))}
+  .em-ring{animation:spin 60s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* ---------- marquee ---------- */
+  .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    background:var(--deep);overflow:hidden;padding:16px 0}
+  .marquee-track{display:flex;gap:0;width:max-content;animation:scroll 34s linear infinite}
+  .marquee-track span{font-family:var(--display);font-weight:700;font-size:clamp(.95rem,1.6vw,1.25rem);
+    letter-spacing:.04em;color:var(--cream);padding:0 22px;display:flex;align-items:center;gap:34px;text-transform:uppercase}
+  .marquee-track span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--ember);display:inline-block}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ---------- sections ---------- */
+  section{padding:clamp(64px,9vw,112px) 0}
+  .sec-head{margin-bottom:clamp(34px,5vw,56px)}
+  .sec-eyebrow{font-weight:700;font-size:.76rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ember);margin-bottom:14px}
+  h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.2vw,3.1rem);line-height:1.02;letter-spacing:-.01em}
+  .sec-sub{color:var(--cream-dim);max-width:46ch;margin-top:16px;font-size:1.02rem}
+
+  /* specialties grid */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .dish{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 26px 30px;
+    position:relative;overflow:hidden;transition:transform .25s ease,border-color .25s ease;
+  }
+  .dish::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;
+    background:linear-gradient(90deg,var(--ember),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+  .dish:hover{transform:translateY(-5px);border-color:rgba(255,90,30,.45)}
+  .dish:hover::before{transform:scaleX(1)}
+  .dish .ix{font-family:var(--display);font-weight:700;font-size:.82rem;color:var(--gold);letter-spacing:.08em}
+  .dish h3{font-family:var(--display);font-weight:700;font-size:1.22rem;margin:14px 0 10px;line-height:1.12}
+  .dish p{color:var(--cream-dim);font-size:.95rem;line-height:1.5}
+
+  /* values */
+  .values{background:var(--char);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:8px}
+  .val .vicon{width:52px;height:52px;border-radius:14px;background:rgba(255,90,30,.13);
+    display:flex;align-items:center;justify-content:center;color:var(--ember);margin-bottom:20px}
+  .val .vicon svg{width:26px;height:26px}
+  .val h3{font-family:var(--display);font-weight:700;font-size:1.18rem;margin-bottom:10px}
+  .val p{color:var(--cream-dim);font-size:.96rem}
+
+  /* proof */
+  .proof .wrap{display:grid;grid-template-columns:auto 1fr;gap:clamp(32px,6vw,72px);align-items:center}
+  .proof-score{text-align:center;background:linear-gradient(160deg,var(--card-2),var(--card));
+    border:1px solid var(--line);border-radius:24px;padding:38px 46px}
+  .proof-score .big{font-family:var(--display);font-weight:800;font-size:3.6rem;line-height:1;color:var(--gold)}
+  .proof-score .row{display:flex;gap:3px;justify-content:center;margin:12px 0 8px;color:var(--gold)}
+  .proof-score .row svg{width:20px;height:20px}
+  .proof-score .row svg.half{color:var(--cream-faint)}
+  .proof-score .rev{color:var(--cream-dim);font-size:.86rem;font-weight:600}
+  .proof-text h2{margin-bottom:18px}
+  .proof-text p{color:var(--cream-dim);font-size:1.1rem;max-width:42ch}
+
+  /* visit */
+  .visit{background:var(--char)}
+  .visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,72px);align-items:start}
+  .info-list{margin-top:6px}
+  .info-row{display:flex;gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
+  .info-row:first-child{padding-top:0}
+  .info-row .ic{width:42px;height:42px;flex:none;border-radius:12px;background:rgba(247,181,56,.12);
+    display:flex;align-items:center;justify-content:center;color:var(--gold)}
+  .info-row .ic svg{width:21px;height:21px}
+  .info-row .k{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-faint);font-weight:700}
+  .info-row .v{font-size:1.06rem;font-weight:600;margin-top:4px}
+  .info-row .v a{color:var(--cream)}
+  .info-row .v a:hover{color:var(--gold)}
+  .map-card{border-radius:24px;overflow:hidden;border:1px solid var(--line);min-height:340px;
+    background:radial-gradient(circle at 30% 20%,rgba(255,90,30,.16),transparent 55%),var(--card);
+    display:flex;flex-direction:column;justify-content:flex-end;padding:30px;position:relative}
+  .map-card::before{content:"";position:absolute;inset:0;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:38px 38px;opacity:.5;mask-image:radial-gradient(circle at 65% 40%,#000,transparent 75%)}
+  .map-pin{position:absolute;left:62%;top:38%;color:var(--ember);transform:translate(-50%,-100%)}
+  .map-pin svg{width:42px;height:42px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))}
+  .map-card .mc-inner{position:relative;z-index:2}
+  .map-card h3{font-family:var(--display);font-weight:700;font-size:1.2rem;margin-bottom:6px}
+  .map-card p{color:var(--cream-dim);font-size:.92rem;margin-bottom:18px}
+
+  /* final cta */
+  .finalcta{position:relative;overflow:hidden;text-align:center;
+    background:linear-gradient(160deg,#2a140a,#180f0b)}
+  .finalcta .glow2{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);
+    width:680px;max-width:120vw;aspect-ratio:1;
+    background:radial-gradient(circle,rgba(255,90,30,.4),transparent 62%);filter:blur(6px)}
+  .finalcta .wrap{position:relative;z-index:2}
+  .finalcta h2{font-size:clamp(2.3rem,6vw,4rem)}
+  .finalcta p{color:var(--cream-dim);font-size:1.15rem;margin:18px auto 32px;max-width:34ch}
+
+  /* footer */
+  footer.site{background:var(--deep);border-top:1px solid var(--line);padding:54px 0 40px}
+  .foot{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;align-items:flex-start}
+  .foot .brand .name{font-size:1.5rem}
+  .foot-contact{display:flex;flex-direction:column;gap:8px;font-size:.95rem;color:var(--cream-dim)}
+  .foot-contact a:hover{color:var(--gold)}
+  .foot-bottom{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;
+    font-size:.82rem;color:var(--cream-faint)}
+  .foot-lang{display:flex;gap:6px;align-items:center}
+  .foot-lang span{margin-right:4px}
+  .foot-lang button{background:none;border:1px solid var(--line);color:var(--cream-dim);
+    border-radius:8px;padding:.35em .7em;font-family:var(--body);font-weight:700;font-size:.72rem;cursor:pointer;transition:.15s}
+  .foot-lang button:hover,.foot-lang button.on{color:var(--cream);border-color:var(--cream)}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;gap:40px}
+    .emblem{order:-1;max-width:300px;margin:0 auto}
+    .navlinks{display:none}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .vgrid{grid-template-columns:1fr;gap:30px}
+    .proof .wrap{grid-template-columns:1fr;text-align:center}
+    .proof-score{justify-self:center}
+    .proof-text p{margin:0 auto}
+    .visit .wrap{grid-template-columns:1fr}
+  }
+  @media(max-width:560px){
+    .wrap{padding:0 18px}
+    .nav{gap:12px;height:64px}
+    .brand .sub{display:none}
+    .nav .btn-primary .lbl{display:none}
+    .nav .btn-primary{padding:.7em .85em}
+    .grid{grid-template-columns:1fr}
+    .hero-meta{gap:16px}
+    .proof-score{padding:30px 32px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important}
+    .reveal{opacity:1;transform:none}
+    .marquee-track{animation:none;width:100%;justify-content:space-around;flex-wrap:wrap}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="site">
+  <div class="wrap">
+    <nav class="nav">
+      <a href="#top" class="brand" aria-label="Nushitos Baku">
+        <span class="name">NU<b>Ş</b>İTOS</span>
+        <span class="sub">Baku</span>
+      </a>
+      <div class="navlinks">
+        <a href="#specialties" data-i18n="nav.specialties">Seçilmişlər</a>
+        <a href="#why" data-i18n="nav.why">Niyə biz?</a>
+        <a href="#visit" data-i18n="nav.visit">Ünvan</a>
+      </div>
+      <div class="langsw" role="group" aria-label="Language">
+        <button data-lang="az" class="on">AZ</button>
+        <button data-lang="en">EN</button>
+        <button data-lang="ru">RU</button>
+      </div>
+      <a class="btn btn-primary" href="http://nusitos.clopos.menu/az/1/home" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="lbl" data-i18n="nav.order">Onlayn sifariş</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<main id="top">
+<section class="hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-text">
+      <div class="status" id="statusPill">
+        <span class="dot"></span>
+        <span id="statusText" data-i18n="status.until">06:00-dək açıq</span>
+      </div>
+      <div class="eyebrow" data-i18n="hero.eyebrow">Kömür közündə bişən burgerlər · Bakı</div>
+      <h1 class="hero-title">
+        <span data-i18n="hero.title1">Köz üstündə burger,</span>
+        <span class="alt" data-i18n="hero.title2">səhərə qədər açıq</span>
+      </h1>
+      <p class="hero-sub" data-i18n="hero.sub">Kömür izqarada bişmiş dana burgerlər, xırtıldayan pendir qızartması və Nuşitos üsulu sendviçlər — Bakının mərkəzində, gecə 06:00-dək.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="http://nusitos.clopos.menu/az/1/home" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span data-i18n="hero.cta1">Onlayn sifariş et</span>
+        </a>
+        <a class="btn btn-ghost" href="tel:+994504520707">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span data-i18n="hero.cta2">Zəng et</span>
+        </a>
+      </div>
+      <div class="hero-meta">
+        <div class="stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01z"/></svg>
+          <span class="num">4,1</span>
+          <span class="lbl" data-i18n="rating.label">87 rəyə əsasən</span>
+        </div>
+        <span class="price-pill" data-i18n="hero.price">Adambaşına 20–40 ₼</span>
+      </div>
+    </div>
+
+    <div class="emblem" aria-hidden="true">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="ember" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFCB6B"/>
+            <stop offset="45%" stop-color="#FF8A3D"/>
+            <stop offset="100%" stop-color="#FF5A1E"/>
+          </radialGradient>
+        </defs>
+        <g class="em-ring" style="transform-origin:100px 100px">
+          <circle cx="100" cy="100" r="92" fill="none" stroke="#F7B538" stroke-width="1.5" stroke-dasharray="2 6" opacity=".6"/>
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#FF5A1E" stroke-width="1" stroke-dasharray="1 9" opacity=".5"/>
+        </g>
+        <circle cx="100" cy="100" r="66" fill="url(#ember)"/>
+        <!-- grill bars -->
+        <g stroke="#1a0c05" stroke-width="5" stroke-linecap="round" opacity=".82">
+          <line x1="58" y1="80" x2="142" y2="80"/>
+          <line x1="52" y1="100" x2="148" y2="100"/>
+          <line x1="58" y1="120" x2="142" y2="120"/>
+        </g>
+        <!-- heat waves -->
+        <g fill="none" stroke="#FFCB6B" stroke-width="2.4" stroke-linecap="round" opacity=".9">
+          <path d="M78 52 q6 -8 0 -16 q-6 -8 0 -16"/>
+          <path d="M100 50 q6 -8 0 -16 q-6 -8 0 -16"/>
+          <path d="M122 52 q6 -8 0 -16 q-6 -8 0 -16"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marquee"></div>
+</div>
+
+<!-- ================= SPECIALTIES ================= -->
+<section id="specialties">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow" data-i18n="specialties.eyebrow">Menyudan</div>
+      <h2 data-i18n="specialties.title">Seçilmişlər</h2>
+      <p class="sec-sub" data-i18n="specialties.sub">Tam menyu və qiymətlər onlayn sifariş səhifəsində.</p>
+    </div>
+    <div class="grid" id="dishGrid"></div>
+  </div>
+</section>
+
+<!-- ================= VALUES ================= -->
+<section id="why" class="values">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow" data-i18n="why.eyebrow">Bizim fərq</div>
+      <h2 data-i18n="why.title">Niyə Nuşitos?</h2>
+    </div>
+    <div class="vgrid">
+      <div class="val reveal">
+        <div class="vicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></div>
+        <h3 data-i18n="why.v1t">Kömür közü</h3>
+        <p data-i18n="why.v1d">Hər köftə əsl kömür izqarasında — tüstülü dad, xırtıldayan kənar.</p>
+      </div>
+      <div class="val reveal">
+        <div class="vicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3 data-i18n="why.v2t">Səhər 06:00-dək açıq</h3>
+        <p data-i18n="why.v2d">Gecə aclığına həll: şəhərin yatmadığı saatlarda da açığıq.</p>
+      </div>
+      <div class="val reveal">
+        <div class="vicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+        <h3 data-i18n="why.v3t">Çatdırılma və götür-apar</h3>
+        <p data-i18n="why.v3d">Onlayn sifariş et — masada, evdə və ya yolda.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROOF ================= -->
+<section class="proof">
+  <div class="wrap">
+    <div class="proof-score reveal">
+      <div class="big">4,1</div>
+      <div class="row" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01z"/></svg>
+        <svg class="half" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01z"/></svg>
+      </div>
+      <div class="rev" data-i18n="proof.reviews">87 rəy</div>
+    </div>
+    <div class="proof-text reveal">
+      <div class="sec-eyebrow" data-i18n="proof.eyebrow">Rəylər</div>
+      <h2 data-i18n="proof.title">Qonaqların sevimlisi</h2>
+      <p data-i18n="proof.text">Bakı sakinləri tüstülü dadına, isti porsiyalarına və gec saatlara görə qayıdır.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VISIT ================= -->
+<section id="visit" class="visit">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-head">
+        <div class="sec-eyebrow" data-i18n="visit.eyebrow">Ünvan</div>
+        <h2 data-i18n="visit.title">Bizə gəl</h2>
+      </div>
+      <div class="info-list">
+        <div class="info-row">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div><div class="k" data-i18n="visit.hoursLabel">İş saatları</div><div class="v" data-i18n="visit.hours">Hər gün · 06:00-dək açıq</div></div>
+        </div>
+        <div class="info-row">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><div class="k" data-i18n="visit.addressLabel">Ünvan</div><div class="v"><a href="https://www.google.com/maps/search/?api=1&query=9RJ5%2B2V%20Baku" target="_blank" rel="noopener" data-i18n="visit.address">Əbdürrəhim bəy Haqverdiyev küç. 9, Bakı</a></div></div>
+        </div>
+        <div class="info-row">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div><div class="k" data-i18n="visit.phoneLabel">Telefon</div><div class="v"><a href="tel:+994504520707">+994 50 452 07 07</a></div></div>
+        </div>
+        <div class="info-row">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+          <div><div class="k" data-i18n="visit.priceLabel">Orta hesab</div><div class="v" data-i18n="visit.price">Adambaşına 20–40 ₼</div></div>
+        </div>
+      </div>
+    </div>
+
+    <a class="map-card reveal" href="https://www.google.com/maps/search/?api=1&query=9RJ5%2B2V%20Baku" target="_blank" rel="noopener" aria-label="Google Maps">
+      <div class="map-pin"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C7 0 3 4 3 9c0 6 9 15 9 15s9-9 9-15c0-5-4-9-9-9zm0 12a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg></div>
+      <div class="mc-inner">
+        <h3 data-i18n="visit.mapTitle">9RJ5+2V Bakı</h3>
+        <p data-i18n="visit.mapSub">Mərkəzdə, asanlıqla tapılır.</p>
+        <span class="btn btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg><span data-i18n="visit.directions">Marşrutu göstər</span></span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="finalcta">
+  <div class="glow2" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2 data-i18n="cta.title">Acmısan?</h2>
+    <p data-i18n="cta.sub">İndi sifariş et — köz hələ istidir.</p>
+    <a class="btn btn-primary" href="http://nusitos.clopos.menu/az/1/home" target="_blank" rel="noopener" style="font-size:1.1rem;padding:1.05em 1.9em">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span data-i18n="cta.button">Onlayn sifariş et</span>
+    </a>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site">
+  <div class="wrap">
+    <div class="foot">
+      <div class="brand">
+        <span class="name">NU<b style="color:var(--ember)">Ş</b>İTOS</span>
+        <span class="sub" style="font-size:.64rem;letter-spacing:.4em;text-transform:uppercase;color:var(--cream-dim);display:block;margin-top:8px" data-i18n="footer.tag">Köz üstündə burger · Bakı</span>
+      </div>
+      <div class="foot-contact">
+        <a href="http://nusitos.clopos.menu/az/1/home" target="_blank" rel="noopener" data-i18n="nav.order">Onlayn sifariş</a>
+        <a href="tel:+994504520707">+994 50 452 07 07</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=9RJ5%2B2V%20Baku" target="_blank" rel="noopener" data-i18n="visit.address">Əbdürrəhim bəy Haqverdiyev küç. 9, Bakı</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span data-i18n="footer.rights">© 2026 Nuşitos Baku. Bütün hüquqlar qorunur.</span>
+      <div class="foot-lang">
+        <span data-i18n="footer.lang">Dil:</span>
+        <button data-lang="az" class="on">AZ</button>
+        <button data-lang="en">EN</button>
+        <button data-lang="ru">RU</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ---------------- i18n dictionary ---------------- */
+const I18N = {
+  az:{
+    "doc.title":"Nuşitos Baku — Köz üstündə burger, səhərə qədər açıq",
+    "doc.desc":"Kömür izqarada bişmiş dana burgerlər, xırtıldayan pendir qızartması və Nuşitos üsulu sendviçlər — Bakının mərkəzində, gecə 06:00-dək.",
+    "nav.specialties":"Seçilmişlər","nav.why":"Niyə biz?","nav.visit":"Ünvan","nav.order":"Onlayn sifariş",
+    "status.open":"İndi açıqdır · 06:00-dək","status.closed":"İndi bağlıdır · 11:00-da açılır","status.until":"06:00-dək açıq",
+    "hero.eyebrow":"Kömür közündə bişən burgerlər · Bakı",
+    "hero.title1":"Köz üstündə burger,","hero.title2":"səhərə qədər açıq",
+    "hero.sub":"Kömür izqarada bişmiş dana burgerlər, xırtıldayan pendir qızartması və Nuşitos üsulu sendviçlər — Bakının mərkəzində, gecə 06:00-dək.",
+    "hero.cta1":"Onlayn sifariş et","hero.cta2":"Zəng et","hero.price":"Adambaşına 20–40 ₼","rating.label":"87 rəyə əsasən",
+    "specialties.eyebrow":"Menyudan","specialties.title":"Seçilmişlər","specialties.sub":"Tam menyu və qiymətlər onlayn sifariş səhifəsində.",
+    "d1t":"Köz Dana Burger","d1d":"Kömür izqarada bişmiş dana köftəsi, çeddar, karamelizə soğan, turşu xiyar və imza burger sousu.",
+    "d2t":"Xırtıldayan Toyuq Burger","d2d":"Panko ilə qızardılmış toyuq, kahı, pomidor, çeddar, coleslaw və kartof fri.",
+    "d3t":"Pendir Qızartması","d3d":"Qauda, çeddar və mozzarella, krevetka və panko ilə — tartar sousu müşayiəti ilə.",
+    "d4t":"Nuşitos Sendviç","d4d":"Nuşitos üsulu hisə verilmiş kolbasa, turşu xiyar, xardal, çerri pomidor və rukola.",
+    "d5t":"Soslu Kartof Fri","d5d":"Qızılı kartof fri, sarımsaqlı qaymaqlı göbələk sousu ilə.",
+    "d6t":"Coleslaw","d6d":"Sərinləşdirici kələm salatı — hər burgerin əla yoldaşı.",
+    "why.eyebrow":"Bizim fərq","why.title":"Niyə Nuşitos?",
+    "why.v1t":"Kömür közü","why.v1d":"Hər köftə əsl kömür izqarasında — tüstülü dad, xırtıldayan kənar.",
+    "why.v2t":"Səhər 06:00-dək açıq","why.v2d":"Gecə aclığına həll: şəhərin yatmadığı saatlarda da açığıq.",
+    "why.v3t":"Çatdırılma və götür-apar","why.v3d":"Onlayn sifariş et — masada, evdə və ya yolda.",
+    "proof.eyebrow":"Rəylər","proof.title":"Qonaqların sevimlisi","proof.reviews":"87 rəy",
+    "proof.text":"Bakı sakinləri tüstülü dadına, isti porsiyalarına və gec saatlara görə qayıdır.",
+    "visit.eyebrow":"Ünvan","visit.title":"Bizə gəl","visit.hoursLabel":"İş saatları","visit.hours":"Hər gün · 06:00-dək açıq",
+    "visit.addressLabel":"Ünvan","visit.address":"Əbdürrəhim bəy Haqverdiyev küç. 9, Bakı","visit.phoneLabel":"Telefon",
+    "visit.priceLabel":"Orta hesab","visit.price":"Adambaşına 20–40 ₼","visit.directions":"Marşrutu göstər",
+    "visit.mapTitle":"9RJ5+2V Bakı","visit.mapSub":"Mərkəzdə, asanlıqla tapılır.",
+    "cta.title":"Acmısan?","cta.sub":"İndi sifariş et — köz hələ istidir.","cta.button":"Onlayn sifariş et",
+    "footer.tag":"Köz üstündə burger · Bakı","footer.rights":"© 2026 Nuşitos Baku. Bütün hüquqlar qorunur.","footer.lang":"Dil:",
+    "marquee":["KÖMÜR İZQARA","PANKO PENDİR","ÇEDDAR","KREVETKA","KARAMELİZƏ SOĞAN","KARTOF FRİ","COLESLAW"]
+  },
+  en:{
+    "doc.title":"Nushitos Baku — Charcoal burgers, open till dawn",
+    "doc.desc":"Charcoal-grilled beef burgers, crispy fried cheese and Nushitos-style sandwiches in central Baku — every night until 06:00.",
+    "nav.specialties":"Favourites","nav.why":"Why us?","nav.visit":"Visit","nav.order":"Order online",
+    "status.open":"Open now · till 06:00","status.closed":"Closed · opens 11:00","status.until":"Open till 06:00",
+    "hero.eyebrow":"Charcoal-grilled burgers · Baku",
+    "hero.title1":"Off the coals,","hero.title2":"open till dawn",
+    "hero.sub":"Charcoal-grilled beef burgers, crispy fried cheese and Nushitos-style sandwiches in central Baku — every night until 06:00.",
+    "hero.cta1":"Order online","hero.cta2":"Call us","hero.price":"20–40 ₼ per person","rating.label":"Based on 87 reviews",
+    "specialties.eyebrow":"From the menu","specialties.title":"Guest favourites","specialties.sub":"Full menu and prices on the online ordering page.",
+    "d1t":"Charcoal Beef Burger","d1d":"Charcoal-grilled beef patty, cheddar, caramelised onion, pickles and our signature burger sauce.",
+    "d2t":"Crispy Chicken Burger","d2d":"Panko-fried chicken, lettuce, tomato, cheddar, coleslaw and fries.",
+    "d3t":"Fried Cheese","d3d":"Gouda, cheddar and mozzarella with shrimp and panko — served with tartar sauce.",
+    "d4t":"Nushitos Sandwich","d4d":"Nushitos-style smoked sausage, pickles, mustard, cherry tomato and rocket.",
+    "d5t":"Loaded Fries","d5d":"Golden fries with a creamy garlic-mushroom sauce.",
+    "d6t":"Coleslaw","d6d":"Cool, crunchy slaw — the perfect partner to any burger.",
+    "why.eyebrow":"What sets us apart","why.title":"Why Nushitos?",
+    "why.v1t":"Real charcoal","why.v1d":"Every patty hits real charcoal — smoky flavour, crisp edges.",
+    "why.v2t":"Open till 06:00","why.v2d":"Late-night cravings, handled. We're open when the city isn't asleep.",
+    "why.v3t":"Delivery & pickup","why.v3d":"Order online — at the table, at home, or on the way.",
+    "proof.eyebrow":"Reviews","proof.title":"Loved by guests","proof.reviews":"87 reviews",
+    "proof.text":"Baku locals keep coming back for the smoky flavour, generous portions and late hours.",
+    "visit.eyebrow":"Visit","visit.title":"Come in","visit.hoursLabel":"Hours","visit.hours":"Every day · open till 06:00",
+    "visit.addressLabel":"Address","visit.address":"9 Abdurrahim bey Hagverdiyev St, Baku","visit.phoneLabel":"Phone",
+    "visit.priceLabel":"Average","visit.price":"20–40 ₼ per person","visit.directions":"Get directions",
+    "visit.mapTitle":"9RJ5+2V Baku","visit.mapSub":"Central and easy to find.",
+    "cta.title":"Hungry?","cta.sub":"Order now — the coals are still hot.","cta.button":"Order online",
+    "footer.tag":"Charcoal burgers · Baku","footer.rights":"© 2026 Nushitos Baku. All rights reserved.","footer.lang":"Language:",
+    "marquee":["CHARCOAL GRILL","PANKO CHEESE","CHEDDAR","SHRIMP","CARAMELISED ONION","FRIES","COLESLAW"]
+  },
+  ru:{
+    "doc.title":"Nushitos Baku — Бургеры на углях, открыто до рассвета",
+    "doc.desc":"Бургеры из говядины на углях, хрустящий жареный сыр и сэндвичи по-нушитосовски в центре Баку — каждую ночь до 06:00.",
+    "nav.specialties":"Хиты","nav.why":"Почему мы?","nav.visit":"Контакты","nav.order":"Заказать онлайн",
+    "status.open":"Сейчас открыто · до 06:00","status.closed":"Закрыто · откроется в 11:00","status.until":"Открыто до 06:00",
+    "hero.eyebrow":"Бургеры на углях · Баку",
+    "hero.title1":"С углей,","hero.title2":"до рассвета",
+    "hero.sub":"Бургеры из говядины на углях, хрустящий жареный сыр и сэндвичи по-нушитосовски в центре Баку — каждую ночь до 06:00.",
+    "hero.cta1":"Заказать онлайн","hero.cta2":"Позвонить","hero.price":"20–40 ₼ на человека","rating.label":"На основе 87 отзывов",
+    "specialties.eyebrow":"Из меню","specialties.title":"Хиты гостей","specialties.sub":"Полное меню и цены — на странице онлайн-заказа.",
+    "d1t":"Бургер на углях","d1d":"Котлета из говядины на углях, чеддер, карамелизованный лук, огурчики и фирменный соус.",
+    "d2t":"Хрустящий куриный бургер","d2d":"Курица в панко, салат, помидор, чеддер, коулсло и картофель фри.",
+    "d3t":"Жареный сыр","d3d":"Гауда, чеддер и моцарелла с креветками и панко — с соусом тартар.",
+    "d4t":"Сэндвич Нушитос","d4d":"Колбаса по-нушитосовски, огурчики, горчица, черри и руккола.",
+    "d5t":"Фри с соусом","d5d":"Золотистый картофель фри со сливочно-чесночным грибным соусом.",
+    "d6t":"Коулсло","d6d":"Свежий капустный салат — идеальная пара к любому бургеру.",
+    "why.eyebrow":"Наше отличие","why.title":"Почему Нушитос?",
+    "why.v1t":"Настоящие угли","why.v1d":"Каждая котлета — на живых углях: дымный вкус и хрустящая корочка.",
+    "why.v2t":"Открыто до 06:00","why.v2d":"Ночной голод — не проблема. Мы открыты, когда город не спит.",
+    "why.v3t":"Доставка и самовывоз","why.v3d":"Заказывайте онлайн — за столом, дома или в пути.",
+    "proof.eyebrow":"Отзывы","proof.title":"Гости любят нас","proof.reviews":"87 отзывов",
+    "proof.text":"Жители Баку возвращаются за дымным вкусом, щедрыми порциями и поздними часами.",
+    "visit.eyebrow":"Контакты","visit.title":"Заходите","visit.hoursLabel":"Часы работы","visit.hours":"Ежедневно · открыто до 06:00",
+    "visit.addressLabel":"Адрес","visit.address":"ул. Абдуррагим бек Ахвердиев 9, Баку","visit.phoneLabel":"Телефон",
+    "visit.priceLabel":"Средний чек","visit.price":"20–40 ₼ на человека","visit.directions":"Построить маршрут",
+    "visit.mapTitle":"9RJ5+2V Баку","visit.mapSub":"В центре, легко найти.",
+    "cta.title":"Проголодались?","cta.sub":"Закажите сейчас — угли ещё горячие.","cta.button":"Заказать онлайн",
+    "footer.tag":"Бургеры на углях · Баку","footer.rights":"© 2026 Nushitos Baku. Все права защищены.","footer.lang":"Язык:",
+    "marquee":["УГЛИ","СЫР В ПАНКО","ЧЕДДЕР","КРЕВЕТКИ","КАРАМЕЛИЗОВАННЫЙ ЛУК","КАРТОФЕЛЬ ФРИ","КОУЛСЛО"]
+  }
+};
+
+/* ---------------- build dish cards ---------------- */
+const dishGrid = document.getElementById('dishGrid');
+for(let i=1;i<=6;i++){
+  const c=document.createElement('article');
+  c.className='dish reveal';
+  c.innerHTML='<div class="ix">0'+i+'</div>'+
+    '<h3 data-i18n="d'+i+'t"></h3>'+
+    '<p data-i18n="d'+i+'d"></p>';
+  dishGrid.appendChild(c);
+}
+
+/* ---------------- apply language ---------------- */
+let currentLang='az';
+function applyLang(lang){
+  if(!I18N[lang]) lang='az';
+  currentLang=lang;
+  const dict=I18N[lang];
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k=el.getAttribute('data-i18n');
+    if(dict[k]!=null) el.textContent=dict[k];
+  });
+  document.title=dict['doc.title'];
+  document.getElementById('metaDesc').setAttribute('content',dict['doc.desc']);
+  // marquee
+  buildMarquee(dict['marquee']);
+  // active buttons
+  document.querySelectorAll('.langsw button,.foot-lang button').forEach(b=>{
+    b.classList.toggle('on',b.getAttribute('data-lang')===lang);
+  });
+  updateStatus();
+  try{localStorage.setItem('nushitos_lang',lang);}catch(e){}
+}
+
+function buildMarquee(words){
+  const track=document.getElementById('marquee');
+  const set=words.map(w=>'<span>'+w+'</span>').join('');
+  track.innerHTML=set+set; // duplicate for seamless loop
+}
+
+/* ---------------- live open/closed status (Asia/Baku) ---------------- */
+function bakuHour(){
+  try{
+    const s=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Baku',hour:'2-digit',hour12:false}).format(new Date());
+    return parseInt(s,10);
+  }catch(e){return new Date().getHours();}
+}
+function updateStatus(){
+  const h=bakuHour();
+  const open = (h>=11 || h<6); // open 11:00 – 06:00
+  const pill=document.getElementById('statusPill');
+  const txt=document.getElementById('statusText');
+  const dict=I18N[currentLang];
+  if(open){
+    pill.classList.remove('closed');
+    txt.textContent=dict['status.open'];
+  }else{
+    pill.classList.add('closed');
+    txt.textContent=dict['status.closed'];
+  }
+}
+
+/* ---------------- language buttons ---------------- */
+document.querySelectorAll('.langsw button,.foot-lang button').forEach(b=>{
+  b.addEventListener('click',()=>applyLang(b.getAttribute('data-lang')));
+});
+
+/* ---------------- init: saved > browser > az ---------------- */
+(function init(){
+  let lang='az';
+  try{
+    const saved=localStorage.getItem('nushitos_lang');
+    if(saved&&I18N[saved]) lang=saved;
+    else{
+      const nav=(navigator.language||'az').slice(0,2).toLowerCase();
+      if(I18N[nav]) lang=nav;
+    }
+  }catch(e){}
+  applyLang(lang);
+  setInterval(updateStatus,60000);
+})();
+
+/* ---------------- scroll reveal (motion only) ---------------- */
+if(!window.matchMedia||!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const io=new IntersectionObserver((ents)=>{
+    ents.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}else{
+  document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+}
+</script>
+</body>
+</html>
